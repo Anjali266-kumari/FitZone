@@ -154,4 +154,16 @@
     color: var(--fz-text-primary);
     font-family: var(--font-body);
   }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #FFFFFF;
+    -webkit-box-shadow: 0 0 0 1000px #1C1C1C inset;
+    box-shadow: 0 0 0 1000px #1C1C1C inset;
+    caret-color: #FFFFFF;
+    transition: background-color 5000s ease-in-out 0s;
+  }
 }
