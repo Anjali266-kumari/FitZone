@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Plans — FitZone</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B7F34A',
+        'on-primary': '#131F00',
+        'primary-container': '#233600',
+        'on-primary-container': '#D5FF8D',
+        'neon-lime': '#B7F34A',
+        'surface': '#101010',
+        'surface-container-low': '#151515',
+        'surface-container': '#1C1C1C',
+        'surface-container-high': '#242424',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#A3A3A3',
+        'outline': '#5F5E5E',
+        'outline-variant': '#303030',
+        'error': '#FF5451',
+        'on-error': '#101010',
+        'error-container': '#410004',
+        'on-error-container': '#FFDAD7',
+        'success': '#B7F34A',
+        'on-success': '#131F00',
+        'warning': '#F59E0B',
+        'on-warning': '#101010',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <a href="../homepage/HomePage.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg tracking-wider text-on-surface leading-none" data-design-text-token="title-lg">FITZONE</span>
+            <span class="font-mono text-label-sm text-primary tracking-widest leading-none mt-1" data-design-text-token="label-sm">CLUB &amp; TRAINING</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+          <a href="../homepage/HomePage.html" class="text-label-lg text-on-surface-variant hover:text-on-surface" data-design-text-token="label-lg">Home</a>
+          <a href="../homepage/HomePage.html#about" class="text-label-lg text-on-surface-variant hover:text-on-surface" data-design-text-token="label-lg">About</a>
+          <a href="../homepage/HomePage.html#services" class="text-label-lg text-on-surface-variant hover:text-on-surface" data-design-text-token="label-lg">Services</a>
+          <a href="#" class="text-label-lg text-primary" data-design-text-token="label-lg">Memberships</a>
+          <a href="../homepage/HomePage.html#contact" class="text-label-lg text-on-surface-variant hover:text-on-surface" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="../login/LoginPage.html" class="inline-flex items-center justify-center rounded-full bg-surface-container text-on-surface border border-outline-variant px-5 py-2.5 font-body text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary">
+            <span class="text-label-lg" data-design-text-token="label-lg">Login</span>
+          </a>
+          <a href="../register/RegisterPage.html" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg uppercase tracking-wide hover:bg-on-primary-container">
+            <span class="text-label-lg" data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-16">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col gap-16">
+
+        <!-- Page Header -->
+        <div class="text-center max-w-2xl mx-auto flex flex-col gap-4">
+          <span class="font-mono text-label-md text-primary uppercase tracking-widest" data-design-text-token="label-md">FITZONE MEMBERSHIPS</span>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance">
+            CHOOSE YOUR FITNESS JOURNEY
+          </h1>
+          <p class="text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Instant activation with Razorpay. Upgrade or renew anytime from your member dashboard.
+          </p>
+        </div>
+
+        <!-- 3 Pricing Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- 1 Month -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-lg p-8 flex flex-col justify-between gap-8">
+            <div class="flex flex-col gap-6">
+              <header class="flex flex-col gap-2">
+                <span class="font-mono text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">1 MONTH · 30 DAYS</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">MONTHLY PLAN</h2>
+              </header>
+              <div class="flex items-center gap-2 border-b border-outline-variant pb-6">
+                <span class="font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹999</span>
+                <span class="text-body-sm text-on-surface-variant">/ 30 days</span>
+              </div>
+              <ul class="flex flex-col gap-3.5">
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Gym access for 30 days</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Standard equipment access</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Basic workout guidance</span>
+                </li>
+              </ul>
+            </div>
+            <footer>
+              <a href="../payment-success/PaymentSuccessPage.html" class="w-full inline-flex items-center justify-center rounded-full bg-surface border border-outline-variant text-on-surface px-6 py-3.5 font-body text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary">
+                <span class="text-label-lg" data-design-text-token="label-lg">CHOOSE PLAN</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 6 Months -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border-2 border-primary rounded-lg p-8 flex flex-col justify-between gap-8">
+            <div class="flex flex-col gap-6">
+              <header class="flex flex-col gap-2">
+                <span class="inline-flex self-start items-center rounded-full bg-primary text-on-primary px-3 py-1 text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">MOST POPULAR</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">HALF-YEARLY PLAN</h2>
+                <span class="font-mono text-label-md text-primary uppercase tracking-wider" data-design-text-token="label-md">6 MONTHS · 180 DAYS</span>
+              </header>
+              <div class="flex items-center gap-2 border-b border-outline-variant pb-6">
+                <span class="font-mono text-display-lg text-primary tabular-nums" data-design-text-token="display-lg">₹4,999</span>
+                <span class="text-body-sm text-on-surface-variant">/ 180 days</span>
+              </div>
+              <ul class="flex flex-col gap-3.5">
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Gym access for 180 days</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Workout guidance</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Personal fitness assessment</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Progress tracking</span>
+                </li>
+              </ul>
+            </div>
+            <footer>
+              <a href="../payment-success/PaymentSuccessPage.html" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3.5 font-body text-label-lg uppercase tracking-wide hover:bg-on-primary-container">
+                <span class="text-label-lg" data-design-text-token="label-lg">CHOOSE PLAN</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 1 Year -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-lg p-8 flex flex-col justify-between gap-8">
+            <div class="flex flex-col gap-6">
+              <header class="flex flex-col gap-2">
+                <span class="inline-flex self-start items-center rounded-full bg-primary-container text-on-primary-container border border-primary/40 px-3 py-1 text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">BEST VALUE · SAVE 25%</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">YEARLY PLAN</h2>
+                <span class="font-mono text-label-md text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">1 YEAR · 365 DAYS</span>
+              </header>
+              <div class="flex items-center gap-2 border-b border-outline-variant pb-6">
+                <span class="font-mono text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹8,999</span>
+                <span class="text-body-sm text-on-surface-variant">/ 365 days</span>
+              </div>
+              <ul class="flex flex-col gap-3.5">
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Gym access for 365 days</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Workout guidance</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Fitness assessment</span>
+                </li>
+                <li class="flex items-center gap-3 text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                  <span>Priority trainer support</span>
+                </li>
+              </ul>
+            </div>
+            <footer>
+              <a href="../payment-success/PaymentSuccessPage.html" class="w-full inline-flex items-center justify-center rounded-full bg-surface border border-outline-variant text-on-surface px-6 py-3.5 font-body text-label-lg uppercase tracking-wide hover:border-primary hover:text-primary">
+                <span class="text-label-lg" data-design-text-token="label-lg">CHOOSE PLAN</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Plan Comparison Table -->
+        <section class="flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-md text-on-surface uppercase" data-design-text-token="headline-md">PLAN COMPARISON</h2>
+            <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Compare benefits across all three FitZone membership tiers.</p>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-6 py-4 text-on-surface-variant uppercase tracking-wider whitespace-nowrap"><span class="text-label-md" data-design-text-token="label-md">Benefit</span></th>
+                  <th scope="col" class="px-6 py-4 text-on-surface uppercase tracking-wider whitespace-nowrap"><span class="text-label-md" data-design-text-token="label-md">Monthly (₹999)</span></th>
+                  <th scope="col" class="px-6 py-4 text-primary uppercase tracking-wider whitespace-nowrap"><span class="text-label-md" data-design-text-token="label-md">Half-Yearly (₹4,999)</span></th>
+                  <th scope="col" class="px-6 py-4 text-on-surface uppercase tracking-wider whitespace-nowrap"><span class="text-label-md" data-design-text-token="label-md">Yearly (₹8,999)</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-6 py-4 text-on-surface"><span class="text-body-md" data-design-text-token="body-md">24/7 Gym Floor Access</span></td>
+                  <td class="px-6 py-4 text-on-surface-variant font-mono tabular-nums">30 Days</td>
+                  <td class="px-6 py-4 text-primary font-mono tabular-nums">180 Days</td>
+                  <td class="px-6 py-4 text-on-surface font-mono tabular-nums">365 Days</td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 text-on-surface"><span class="text-body-md" data-design-text-token="body-md">Standard &amp; Olympic Equipment</span></td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 text-on-surface"><span class="text-body-md" data-design-text-token="body-md">Personal Fitness Assessment</span></td>
+                  <td class="px-6 py-4 text-on-surface-variant">—</td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 text-on-surface"><span class="text-body-md" data-design-text-token="body-md">Biometric Progress Tracking</span></td>
+                  <td class="px-6 py-4 text-on-surface-variant">—</td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                </tr>
+                <tr>
+                  <td class="px-6 py-4 text-on-surface"><span class="text-body-md" data-design-text-token="body-md">Priority Trainer Support</span></td>
+                  <td class="px-6 py-4 text-on-surface-variant">—</td>
+                  <td class="px-6 py-4 text-on-surface-variant">—</td>
+                  <td class="px-6 py-4"><span class="material-symbols-outlined text-primary" aria-label="Included">check</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="bg-surface border-t border-outline-variant py-8">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-body-sm text-on-surface-variant">© 2026 FitZone Fitness Pvt. Ltd. All rights reserved.</p>
+        <p class="font-mono text-body-sm text-on-surface-variant">Secured by Razorpay</p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
